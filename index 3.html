@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4c2">
+  <title>오명달 | Personal Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --ink: #17221e;
+      --muted: #68736d;
+      --paper: #fffdf5;
+      --yellow: #ffe36e;
+      --lime: #d9f27b;
+      --orange: #ff986c;
+      --line: rgba(23,34,30,.13);
+      --mono: 'DM Mono', monospace;
+      --sans: 'Manrope', 'Noto Sans KR', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background:
+        radial-gradient(circle at 8% 10%, rgba(255,227,110,.25), transparent 24rem),
+        radial-gradient(circle at 95% 35%, rgba(217,242,123,.22), transparent 25rem),
+        var(--paper);
+      font-family: var(--sans); overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .grain { position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E"); }
+    .nav { width: min(1160px, calc(100% - 48px)); margin: auto; height: 82px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-weight: 900; letter-spacing: -.06em; font-size: 19px; }
+    .brand span { color: #c18a00; }
+    .nav-links { display:flex; gap:30px; font-size:12px; font-weight:800; letter-spacing:.08em; }
+    .nav-links a { opacity:.65; transition:opacity .2s; }
+    .nav-links a:hover { opacity:1; }
+    .menu-dot { width:9px;height:9px;border-radius:50%;background:#a6c93d;display:inline-block;margin-right:8px;box-shadow:0 0 0 5px #a6c93d22; }
+    .hero { width:min(1160px,calc(100% - 48px)); min-height:690px; margin:auto; display:grid; grid-template-columns:1.02fr .98fr; align-items:center; gap:32px; padding:45px 0 80px; }
+    .eyebrow { font: 11px var(--mono); letter-spacing:.18em; text-transform:uppercase; color:#8a701f; display:flex; align-items:center; gap:12px; }
+    .eyebrow:before { content:""; width:32px;height:1px;background:#c6a23d; }
+    h1 { font-size:clamp(58px,8.5vw,112px); line-height:.94; letter-spacing:-.085em; margin:25px 0 18px; font-weight:900; }
+    h1 .stroke { color:transparent; -webkit-text-stroke:1.6px var(--ink); }
+    .hero-sub { font-size:clamp(15px,1.7vw,19px); color:#5f6b64; line-height:1.9; max-width:490px; word-break:keep-all; }
+    .hero-sub strong { color:var(--ink); }
+    .hero-actions { display:flex; gap:12px; margin-top:32px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:12px; padding:15px 21px; border-radius:999px; font-size:12px; font-weight:800; border:1px solid var(--ink); transition:transform .25s,box-shadow .25s; }
+    .btn:hover { transform:translateY(-4px); box-shadow:5px 6px 0 var(--ink); }
+    .btn.primary { background:var(--ink); color:white; }
+    .btn .arrow { font-size:16px; }
+    .hero-note { display:flex; align-items:center; gap:10px; margin-top:55px; color:var(--muted); font:10px var(--mono); letter-spacing:.1em; }
+    .hero-note i { width:7px;height:7px;background:#a8c84c;border-radius:50%; }
+    .visual-wrap { position:relative; min-height:520px; display:grid; place-items:center; perspective:1000px; }
+    .orbit { position:absolute; width:min(440px,90%); aspect-ratio:1; border:1px dashed rgba(23,34,30,.22); border-radius:50%; animation:spin 36s linear infinite; }
+    .orbit:before,.orbit:after { content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--orange);top:12%;left:15%; }
+    .orbit:after { background:#b4d64e;top:auto;left:auto;right:8%;bottom:20%;width:18px;height:18px; }
+    .visual-card { position:relative; width:min(390px,88%); min-height:440px; padding:22px; border-radius:28px; background:linear-gradient(145deg,#fff1a9,#ffe16a 58%,#ffd04c); box-shadow:0 30px 80px rgba(184,145,28,.2); transform-style:preserve-3d; will-change:transform; }
+    .visual-card:before { content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.6);border-radius:20px;pointer-events:none; }
+    .card-top { display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);letter-spacing:.12em;position:relative;z-index:2; }
+    .live { background:#fff9dc;padding:7px 10px;border-radius:30px; }
+    .live:before { content:"";display:inline-block;width:6px;height:6px;background:#80ad35;border-radius:50%;margin-right:6px; }
+    .spongebob-frame { position:absolute; inset:66px 26px 100px; display:grid; place-items:center; }
+    .spongebob-frame img { max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 12px rgba(90,75,20,.18)); }
+    .spongebob-fallback { display:none; text-align:center; }
+    .sponge-art { width:190px;height:205px;background:#ffdf38;border:5px solid #d6a51d;border-radius:38% 42% 35% 40%;position:relative;box-shadow:inset 0 0 0 8px #ffe96a, 0 13px 0 #c08a1d; transform:rotate(-4deg); }
+    .sponge-art:before { content:"";position:absolute;left:39px;top:67px;width:32px;height:39px;background:white;border:3px solid #444;border-radius:50%;box-shadow:76px 0 0 -3px white,76px 0 0 0 #444; }
+    .sponge-art:after { content:"";position:absolute;left:75px;top:117px;width:44px;height:18px;border-bottom:4px solid #9a3830;border-radius:50%; }
+    .sponge-cheek { position:absolute;top:120px;left:24px;width:32px;height:18px;background:#f69a83;border-radius:50%;box-shadow:105px 0 #f69a83; }
+    .sponge-shirt { position:absolute;bottom:-18px;left:12px;width:158px;height:32px;background:#fff;border:3px solid #444;border-radius:4px; }
+    .visual-caption { position:absolute;left:25px;right:25px;bottom:25px;display:flex;justify-content:space-between;align-items:end;z-index:2; }
+    .visual-caption strong { font-size:20px;letter-spacing:-.06em; }
+    .visual-caption small { display:block;font:9px var(--mono);letter-spacing:.12em;margin-top:5px; }
+    .stamp { width:58px;height:58px;border:1px solid rgba(23,34,30,.45);border-radius:50%;display:grid;place-items:center;font-size:24px;transform:rotate(12deg); }
+    .float-tag { position:absolute;z-index:3;padding:12px 15px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px #25312612;font:10px var(--mono);letter-spacing:.04em; }
+    .tag-a { top:70px;right:-10px;transform:rotate(7deg); }
+    .tag-b { bottom:95px;left:-22px;transform:rotate(-7deg); }
+    .tag-a b,.tag-b b { display:block;font:800 20px var(--sans);margin-top:4px;letter-spacing:-.05em; }
+    .section { width:min(1160px,calc(100% - 48px));margin:0 auto;padding:90px 0; }
+    .section-head { display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px; }
+    .section-kicker { font:10px var(--mono);letter-spacing:.16em;color:#9a7a1d; }
+    h2 { font-size:clamp(36px,5vw,58px);letter-spacing:-.075em;line-height:1;margin:12px 0 0; }
+    .section-desc { max-width:330px;color:var(--muted);font-size:13px;line-height:1.8;word-break:keep-all; }
+    .about-grid { display:grid;grid-template-columns:1fr 1fr;gap:18px; }
+    .about-card { padding:32px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.72); }
+    .about-card.dark { background:var(--ink);color:white; }
+    .about-card h3 { margin:0 0 16px;font-size:20px;letter-spacing:-.05em; }
+    .about-card p { margin:0;color:var(--muted);font-size:14px;line-height:2;word-break:keep-all; }
+    .about-card.dark p { color:#c5cec8; }
+    .chips { display:flex;flex-wrap:wrap;gap:8px;margin-top:22px; }
+    .chip { padding:8px 12px;border-radius:30px;background:#f5edcf;font-size:11px;font-weight:700; }
+    .dark .chip { background:#34413a;color:#e7f0e9; }
+    .stats { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px; }
+    .stat { padding:22px;border-radius:18px;background:#f7f4e8; }
+    .stat strong { display:block;font-size:32px;letter-spacing:-.07em; }
+    .stat span { font:9px var(--mono);letter-spacing:.1em;color:var(--muted); }
+    .skills { display:grid;grid-template-columns:repeat(4,1fr);gap:14px; }
+    .skill { min-height:175px;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;transition:transform .3s,background .3s; }
+    .skill:hover { transform:translateY(-8px) rotate(-1deg);background:#fff5ca; }
+    .skill .num { font:10px var(--mono);color:#a08329; }
+    .skill h3 { margin:28px 0 9px;font-size:17px;letter-spacing:-.05em; }
+    .skill p { margin:0;font-size:12px;color:var(--muted);line-height:1.7; }
+    .contact { background:var(--yellow);border-radius:28px;padding:55px;display:flex;justify-content:space-between;align-items:center;gap:30px; }
+    .contact h2 { max-width:600px; }
+    .contact p { color:#5e542d;font-size:13px; }
+    .contact .btn { background:var(--ink);color:white;border-color:var(--ink);white-space:nowrap; }
+    footer { width:min(1160px,calc(100% - 48px));margin:auto;padding:30px 0 45px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:10px var(--mono);letter-spacing:.08em; }
+    .reveal { opacity:0;transform:translateY(48px) rotate(-2deg);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.2,1); }
+    .reveal.visible { opacity:1;transform:translateY(0) rotate(0); }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes bob { 0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)} }
+    .float-tag { animation:bob 7s ease-in-out infinite; }
+    .tag-b { animation-delay:-3.5s; }
+    @media (max-width:760px) {
+      .nav {height:70px}.nav-links{gap:13px;font-size:9px}
+      .hero {grid-template-columns:1fr;padding-top:45px;gap:10px}
+      .visual-wrap {min-height:470px}
+      .visual-card {min-height:400px}
+      .section {padding:65px 0}
+      .section-head {display:block}.section-desc{margin-top:20px}
+      .about-grid {grid-template-columns:1fr}
+      .skills {grid-template-columns:repeat(2,1fr)}
+      .stats {grid-template-columns:repeat(3,1fr)}
+      .stat {padding:15px 10px}.stat strong{font-size:25px}
+      .contact {padding:32px;display:block}.contact .btn{margin-top:18px}
+      footer {flex-direction:column}
+      .tag-a{right:0}.tag-b{left:-4px}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <nav class="nav">
+    <a class="brand" href="#home">W<span>.</span>MINGDA</a>
+    <div class="nav-links">
+      <a href="#about">ABOUT</a><a href="#skills">STRENGTHS</a><a href="#contact">CONTACT</a>
+    </div>
+  </nav>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">PERSONAL PORTFOLIO · 2026</div>
+        <h1>HELLO,<br><span class="stroke">I'M</span> MINGDA.</h1>
+        <p class="hero-sub">
+          안녕하세요. <strong>오명달(WU MINGDA)</strong>입니다.<br>
+          가톨릭대학교 경영학 전공으로 공부하며, 새로운 경험을 즐기고 사람들과 함께 성장하는 것을 좋아합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#about">나를 소개합니다 <span class="arrow">↘</span></a>
+          <a class="btn" href="#skills">MY STRENGTHS <span class="arrow">＋</span></a>
+        </div>
+        <div class="hero-note"><i></i> OPEN TO NEW IDEAS & POSSIBILITIES</div>
+      </div>
+
+      <div class="visual-wrap">
+        <div class="orbit"></div>
+        <div class="float-tag tag-a">CREATIVE ENERGY<b>100%</b></div>
+        <div class="float-tag tag-b">GOOD VIBES ONLY<b>↗ 24/7</b></div>
+        <div class="visual-card" id="tiltCard">
+          <div class="card-top"><span>MY LITTLE UNIVERSE</span><span class="live">● LIVE</span></div>
+          <div class="spongebob-frame">
+            <img id="spongebob" src="https://commons.wikimedia.org/wiki/Special:FilePath/SpongeBob_SquarePants_character.svg" alt="SpongeBob SquarePants illustration">
+            <div class="spongebob-fallback" id="spongeFallback" aria-hidden="true">
+              <div class="sponge-art"><div class="sponge-cheek"></div><div class="sponge-shirt"></div></div>
+              <p style="font-weight:900;letter-spacing:.08em">SPONGEBOB MOOD!</p>
+            </div>
+          </div>
+          <div class="visual-caption">
+            <div><strong>Stay curious.</strong><small>HAPPY MIND · BIG DREAMS</small></div>
+            <div class="stamp">✳</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="about">
+      <div class="section-head">
+        <div><div class="section-kicker">01 / ABOUT ME</div><h2>조금 더, 저에 대해.</h2></div>
+        <p class="section-desc">밝은 에너지와 긍정적인 태도로 새로운 환경에 도전하고, 다양한 사람들과 소통하며 함께 배우는 사람입니다.</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>반갑습니다, 오명달입니다!</h3>
+          <p>저는 활발하고 긍정적인 성격으로 일상 속 작은 즐거움을 소중히 여기며 살아갑니다. 새로운 것을 배우는 데 두려움이 없고, 낯선 환경에서도 먼저 다가가 소통하는 편입니다. 맡은 일은 책임감을 가지고 끝까지 해내려고 노력하며, 다양한 경험을 통해 꾸준히 성장하고 싶습니다.</p>
+          <div class="chips"><span class="chip">긍정적인 에너지</span><span class="chip">적극적인 소통</span><span class="chip">책임감</span><span class="chip">도전 정신</span></div>
+        </article>
+        <article class="about-card dark">
+          <h3>My Direction</h3>
+          <p>경영학을 공부하며 조직과 사람, 시장이 움직이는 방식을 이해하고 있습니다. 앞으로는 문제를 넓은 시각으로 바라보고, 팀과 협력해 실질적인 해결책을 만들어 내는 인재가 되고 싶습니다.</p>
+          <div class="chips"><span class="chip">Business Mindset</span><span class="chip">Teamwork</span><span class="chip">Growth</span></div>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>01</strong><span>MAJOR · BUSINESS</span></div>
+        <div class="stat"><strong>∞</strong><span>CURIOSITY</span></div>
+        <div class="stat"><strong>100%</strong><span>POSITIVE ENERGY</span></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="skills">
+      <div class="section-head">
+        <div><div class="section-kicker">02 / MY STRENGTHS</div><h2>제가 가진 강점.</h2></div>
+        <p class="section-desc">배움과 경험을 통해 계속 발전시키고 있는 저의 태도와 역량입니다.</p>
+      </div>
+      <div class="skills">
+        <article class="skill"><span class="num">01 — COMMUNICATION</span><h3>소통 능력</h3><p>상대방의 의견을 경청하고 제 생각을 명확하고 편안하게 전달합니다.</p></article>
+        <article class="skill"><span class="num">02 — TEAMWORK</span><h3>협업 능력</h3><p>다양한 관점을 존중하며 공동의 목표를 위해 함께 노력합니다.</p></article>
+        <article class="skill"><span class="num">03 — ADAPTABILITY</span><h3>적응력</h3><p>새로운 환경과 과제에 열린 마음으로 도전하고 빠르게 배웁니다.</p></article>
+        <article class="skill"><span class="num">04 — RESPONSIBILITY</span><h3>책임감</h3><p>작은 일도 소홀히 하지 않고 맡은 역할을 성실하게 수행합니다.</p></article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="contact">
+        <div><div class="section-kicker">03 / LET'S CONNECT</div><h2>함께 배우고,<br>함께 성장해요.</h2><p>새로운 만남과 좋은 기회를 언제나 환영합니다.</p></div>
+        <a class="btn" href="mailto:your-email@example.com">CONTACT ME <span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 WU MINGDA · PERSONAL PORTFOLIO</span><span>MADE WITH CURIOSITY & POSITIVE ENERGY ✳</span></footer>
+
+  <script>
+    // Reveal sections with a stronger scroll movement.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 7-second tilt cycle: a larger ~30-degree swing, responding to scroll position too.
+    const card = document.getElementById('tiltCard');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollY = window.scrollY;
+    window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+
+    function animateCard(now) {
+      if (!reduceMotion) {
+        const cycle = (now % 7000) / 7000;
+        const wave = Math.sin(cycle * Math.PI * 2);
+        const scrollInfluence = Math.sin(scrollY * 0.006) * 7;
+        const rotateY = wave * 30 + scrollInfluence;
+        const rotateX = Math.cos(cycle * Math.PI * 2) * 9 + Math.sin(scrollY * 0.004) * 5;
+        const lift = Math.abs(wave) * 9 + Math.min(scrollY * 0.008, 16);
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(${-lift}px)`;
+      }
+      requestAnimationFrame(animateCard);
+    }
+    requestAnimationFrame(animateCard);
+
+    // If the remote character image is unavailable, show a simple original sponge-inspired fallback.
+    const spongeImage = document.getElementById('spongebob');
+    spongeImage.addEventListener('error', () => {
+      spongeImage.style.display = 'none';
+      document.getElementById('spongeFallback').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
